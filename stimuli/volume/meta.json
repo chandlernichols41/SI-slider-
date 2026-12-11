@@ -1,0 +1,31 @@
+{
+  "label_low": "silent",
+  "label_high": "maximum volume",
+  "unit": "lit_segments",
+  "values": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "anchors": {
+    "loud": {
+      "neutral": 5,
+      "weak": 7,
+      "strong": 10
+    },
+    "quiet": {
+      "neutral": 5,
+      "weak": 2,
+      "strong": 0
+    }
+  },
+  "n_frames": 11
+}

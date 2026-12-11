@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider paradigm preview</title>
+<meta name="claude:search" content="Researcher preview for an image-slider paradigm with gradable adjectives. Pick a scale such as ball size, building height or volume, drag the slider to transform the picture, and see where the original neutral, weak and strong images fall. Links to the participant version of the study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm lab bulletin, clinical and exact
+   IDEA: a stimulus norming sheet, with the scale ruler and its anchor marks
+   PICTURE: the live picture with the slider ruler under it, ticks at N / W / S
+   COLOUR and TYPE: white, ink, deep teal; Libre Caslon titles, Inter body
+   LAYOUT: picture left, ruler and readout right; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ecee);--mut:light-dark(#5b636b,#9aa6ab);--rule:light-dark(#dfe3e6,#24343a);--teal:light-dark(#0b5d63,#5cc2c9);--card:light-dark(#f6f8f8,#132024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top h1{font-size:clamp(32px,4.4vw,48px)}
+.top p{max-width:68ch;color:var(--mut);margin:0}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.words button small{font-weight:400;opacity:.7}
+.words button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.words button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.words button:focus-visible,.go:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:26px}
+.stage{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 1px 8px rgba(0,0,0,.12)}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.word{font:700 clamp(34px,4vw,44px)/1 "Libre Caslon Text",serif;margin:0 0 6px}
+.meta{color:var(--mut);font-size:15px;margin:0 0 22px}
+.ruler{position:relative;padding-top:30px}
+.ruler input{width:100%;height:36px;accent-color:var(--teal);cursor:pointer}
+.tick{position:absolute;top:0;transform:translateX(-50%);font:600 12px Inter,sans-serif;color:var(--teal);text-align:center;white-space:nowrap}
+.tick::after{content:"";display:block;width:2px;height:12px;background:currentColor;margin:3px auto 0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:24px 0}
+.read div{background:var(--bg);padding:12px 14px}
+.read b{display:block;font:600 22px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.read span{font-size:13px;color:var(--mut)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+.go.alt{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.note{font-size:14px;color:var(--mut);max-width:62ch}
+@media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}.stage{max-width:340px;margin:0 auto;width:100%}}
+</style>
+<section class="band top">
+  <h1>Image-slider paradigm: 13 scales, stimulus preview</h1>
+  <p>Drag the slider to transform each picture. The marks show where the original normed images sit on the scale (N = neutral, W = weak, S = strong). Participants see one word per picture, with no marks and no labels.</p>
+  <div class="words" id="words" role="group" aria-label="Choose a word"></div>
+  <div class="grid">
+    <div class="stage"><img id="img" alt="Stimulus frame"></div>
+    <div>
+      <p class="word" id="word"></p>
+      <p class="meta" id="meta"></p>
+      <div class="ruler" id="ruler">
+        <input type="range" id="sl" min="0" max="1000" value="0" aria-label="Scale position">
+      </div>
+      <div class="ends"><span id="lo"></span><span id="hi"></span></div>
+      <div class="read">
+        <div><b id="rv"></b><span id="ru"></span></div>
+        <div><b id="rf"></b><span>frame</span></div>
+        <div><b id="rd"></b><span>frames from weak image</span></div>
+      </div>
+      <a class="go" href="study.html#all">Try the participant version (all 26 words)</a>
+      <a class="go alt" href="study.html">One random version (12 words)</a>
+      <p class="note">13 pairs over 12 pictures. Built by redrawing one thing: volume bars (loud/deafening, quiet/inaudible), baseball size (small/tiny), basketball size (big/enormous), building height (large/gigantic), thermometer level (cool/cold), pole tilt (askew/bent). Blended between your aligned photos: mug steam (warm/hot), pan heat (hot/scalding), bulb glow (bright/blinding), glass frosting (transparent/crystal-clear). Built in steps from the weak and strong photos: river (dirty/filthy), carpet (damp/wet). Pilot mode shows the data at the end instead of sending it to OSF.</p>
+    </div>
+  </div>
+</section>
+<script src="config.js"></script>
+<script src="scenes.js"></script>
+<script>
+{
+  const W = CONFIG.WORDS, words = Object.keys(W);
+  const $ = id => document.getElementById(id);
+  const sl = $("sl"), img = $("img");
+  let cur = null, cache = {};
+  const unitName = {lit_segments:"lit bars", floors:"floors", ball_diameter_px_fullres:"ball diameter (px)",
+    column_height_px_fullres:"column height (px)", tilt_degrees:"degrees of tilt", blend_position_0_1:"blend position (0 to 1)"};
+
+  const shown = w => W[w].display || w;
+  $("words").innerHTML = words.map(w => `<button type="button" data-w="${w}">${shown(w)}${W[w].display ? ` <small>(${W[w].scene})</small>` : ""}</button>`).join("");
+  $("words").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.w); });
+
+  function frameAt(v, n){ return Math.round(v/1000*(n-1)); }
+  function show(){
+    const sc = SCENES[W[cur].scene], n = sc.frames.length, f = frameAt(+sl.value, n);
+    img.src = CONFIG.STIM_BASE + sc.frames[f];
+    const a = sc.anchors[W[cur].anchorSet];
+    $("rv").textContent = sc.values[f];
+    $("ru").textContent = unitName[sc.unit] || sc.unit;
+    $("rf").textContent = `${f} / ${n-1}`;
+    const d = f - a.weak; $("rd").textContent = (d > 0 ? "+" : "") + d;
+  }
+  function pick(w){
+    cur = w;
+    document.querySelectorAll("#words button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === w));
+    const sc = SCENES[W[w].scene], n = sc.frames.length, a = sc.anchors[W[w].anchorSet];
+    if (!cache[W[w].scene]) cache[W[w].scene] = sc.frames.map(p => { const i = new Image(); i.src = CONFIG.STIM_BASE + p; return i; });
+    $("word").textContent = shown(w);
+    $("meta").textContent = `${W[w].strength} member of ${W[w].pair.replace("_", " / ")} · scene: ${W[w].scene} · ${n} frames`;
+    $("lo").textContent = sc.label_low; $("hi").textContent = sc.label_high;
+    document.querySelectorAll(".tick").forEach(t => t.remove());
+    const groups = {};
+    [["N","neutral"],["W","weak"],["S","strong"]].forEach(([k,r]) => { (groups[a[r]] = groups[a[r]] || []).push(k); });
+    Object.entries(groups).forEach(([f, ks]) => {
+      const t = document.createElement("div"); t.className = "tick";
+      t.style.left = `calc(${f/(n-1)*100}% + ${8 - f/(n-1)*16}px)`;
+      t.textContent = ks.join("/"); $("ruler").appendChild(t);
+    });
+    sl.value = Math.round(a.neutral/(n-1)*1000);
+    show();
+  }
+  sl.addEventListener("input", show);
+  const start = words.includes(location.hash.slice(1)) ? location.hash.slice(1) : "loud";
+  pick(start);
+}
+</script>
+</body>
+</html>

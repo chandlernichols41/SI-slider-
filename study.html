@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word &amp; Picture Study</title>
+  <meta name="claude:search" content="A short online research study in which participants see a descriptive word and drag a slider that changes a picture until it fits the word. Built with jsPsych, it records where on each picture scale people stop.">
+
+  <!-- jsPsych core + plugins (same pinned versions as the forced-choice study) -->
+  <script src="https://unpkg.com/jspsych@7.3.4"></script>
+  <link  href="https://unpkg.com/jspsych@7.3.4/css/jspsych.css" rel="stylesheet">
+  <script src="https://unpkg.com/@jspsych/plugin-html-button-response@1.2.0"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-survey-text@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych/plugin-preload@1.1.3"></script>
+  <script src="https://unpkg.com/@jspsych-contrib/plugin-pipe@0.4"></script>
+
+  <style>
+    :root { --accent:#2563eb; }
+    body { background:#f4f4f6; }
+    .jspsych-content { max-width: 1000px; }
+    .screen-narrow { max-width: 720px; margin: 0 auto; text-align: left; line-height: 1.55; }
+    .screen-narrow h2, .screen-wide h2 { text-align:center; }
+    .screen-wide { max-width: 900px; margin: 0 auto; line-height: 1.55; }
+    .fineprint { font-size: .85em; color:#555; }
+
+    /* slider trial */
+    .is-wrap { max-width: 560px; margin: 0 auto; }
+    .is-counter { font-size:.8rem; color:#888; margin-bottom:2px; }
+    .is-word { font-size: 2.4rem; font-weight: 800; letter-spacing:.5px; margin: 2px 0 0; }
+    .is-sentence { font-size: 1.4rem; margin: 6px 0 0; }
+    .is-prompt { font-size: .98rem; color:#444; margin: 4px 0 12px; }
+    .is-stage {
+      width: min(100%, calc((100vh - 290px) * 0.6667)); min-width: 220px;
+      aspect-ratio: 2 / 3; margin: 0 auto; background:#fff; border-radius: 12px;
+      overflow: hidden; box-shadow: 0 1px 6px rgba(0,0,0,.15);
+    }
+    .is-stage img, .is-stage .practice-svg, #is-render { display:block; width:100%; height:100%; object-fit:contain; user-select:none; }
+    .is-slider-row { width: min(100%, 520px); margin: 16px auto 0; }
+    #is-slider { width:100%; height: 34px; accent-color: var(--accent); cursor: pointer; touch-action: none; }
+    #is-slider.is-hidden-thumb::-webkit-slider-thumb { opacity: 0; }
+    #is-slider.is-hidden-thumb::-moz-range-thumb { opacity: 0; }
+    .is-labels { display:flex; justify-content:space-between; font-size:.85rem; color:#555; }
+    .is-hint { font-size:.85rem; color:#777; min-height: 1.3em; margin: 6px 0; }
+    .is-continue:disabled { opacity:.45; cursor: not-allowed; }
+    .data-box { width:100%; height: 220px; font: 12px/1.4 ui-monospace, Consolas, monospace; }
+    @media (max-height: 620px) { .is-word { font-size: 1.8rem; } .is-prompt { margin-bottom: 6px; } }
+  </style>
+</head>
+<body>
+  <script src="config.js"></script>
+  <script src="scenes.js"></script>
+  <script src="plugin-image-slider.js"></script>
+  <script src="experiment.js"></script>
+</body>
+</html>

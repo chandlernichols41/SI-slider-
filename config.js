@@ -17,7 +17,7 @@ const CONFIG = {
      From the SONA study page ("Website" / completion URL). Copy it exactly but
      put the literal token [SURVEY_CODE] where the participant's code goes.
      In SONA, set the study URL to
-        https://chandlernichols41.github.io/slider-study/study.html?id=%SURVEY_CODE%   */
+        https://chandlernichols41.github.io/SI-slider-/study.html?id=%SURVEY_CODE%   */
   SONA: {
     CREDIT_URL: "https://uscpsychology.sona-systems.com/webstudy_credit.aspx?experiment_id=FILL_ME&credit_token=FILL_ME&survey_code=[SURVEY_CODE]",
   },

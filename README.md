@@ -1,4 +1,4 @@
-# slider-study
+# SI-slider- (image-slider study)
 
 Image-slider version of the adjective/image paradigm. The participant sees one
 adjective and one picture, and drags a slider that transforms the picture
@@ -97,11 +97,11 @@ prediction is that weak words land nearer W, and strong words nearer S or beyond
 
 ## Deploy
 
-1. Make a GitHub repo `slider-study`, push this folder, and turn on Pages (main branch, root).
+1. Hosted at `chandlernichols41/SI-slider-`, served by GitHub Pages from the `gh-pages` branch. After pushing changes to `main`, also push them to `gh-pages` (`git push origin main:gh-pages`) so the live site updates.
 2. At pipe.jspsych.org, make a new experiment (OSF component), enable data + conditions,
    set conditions = 4, and paste the ID into `CONFIG.DATAPIPE_EXPERIMENT_ID`.
 3. In SONA, make it an online external study with URL
-   `https://chandlernichols41.github.io/slider-study/study.html?id=%SURVEY_CODE%`
+   `https://chandlernichols41.github.io/SI-slider-/study.html?id=%SURVEY_CODE%`
    and paste the client-side completion URL into `CONFIG.SONA.CREDIT_URL`, with
    `[SURVEY_CODE]` in place of the code.
 4. Pilot: `study.html#all` runs all 26 words; `study.html?assign=2` forces version 2;

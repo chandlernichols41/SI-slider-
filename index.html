@@ -52,8 +52,8 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:
 </style>
 <section class="band top">
   <h1>Image-slider paradigm: 13 scales, stimulus preview</h1>
-  <p>Drag the slider to transform each picture. The marks show where the original normed images sit on the scale (N = neutral, W = weak, S = strong). Participants see one word per picture, with no marks and no labels.</p>
-  <div class="words" id="words" role="group" aria-label="Choose a word"></div>
+  <p>Drag the slider to transform each picture. The marks show where the original normed images sit on the scale (N = neutral, W = weak, S = strong). Each button is one adjective pair: both words in a pair use the same picture and the same marks. Participants see one word per picture, with no marks and no labels.</p>
+  <div class="words" id="words" role="group" aria-label="Choose a pair"></div>
   <div class="grid">
     <div class="stage"><img id="img" alt="Stimulus frame"></div>
     <div>
@@ -66,7 +66,7 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:
       <div class="read">
         <div><b id="rv"></b><span id="ru"></span></div>
         <div><b id="rf"></b><span>frame</span></div>
-        <div><b id="rd"></b><span>frames from weak image</span></div>
+        <div><b id="rd"></b><span>frames from W / from S</span></div>
       </div>
       <a class="go" href="study.html#all">Try the participant version (all 26 words)</a>
       <a class="go alt" href="study.html">One random version (12 words)</a>
@@ -86,26 +86,36 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:
     column_height_px_fullres:"column height (px)", tilt_degrees:"degrees of tilt", blend_position_0_1:"blend position (0 to 1)"};
 
   const shown = w => W[w].display || w;
-  $("words").innerHTML = words.map(w => `<button type="button" data-w="${w}">${shown(w)}${W[w].display ? ` <small>(${W[w].scene})</small>` : ""}</button>`).join("");
-  $("words").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.w); });
+  // one entry per adjective pair: both words share the scene and the anchors
+  const pairs = [];
+  words.forEach(w => {
+    let p = pairs.find(x => x.id === W[w].pair);
+    if (!p) { p = { id: W[w].pair, scene: W[w].scene, anchorSet: W[w].anchorSet, weak: "", strong: "" }; pairs.push(p); }
+    p[W[w].strength] = shown(w);
+  });
+  const byId = Object.fromEntries(pairs.map(p => [p.id, p]));
+  $("words").innerHTML = pairs.map(p => `<button type="button" data-p="${p.id}">${p.weak} / ${p.strong}</button>`).join("");
+  $("words").addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(b.dataset.p); });
 
   function frameAt(v, n){ return Math.round(v/1000*(n-1)); }
+  const signed = d => (d > 0 ? "+" : "") + d;
   function show(){
-    const sc = SCENES[W[cur].scene], n = sc.frames.length, f = frameAt(+sl.value, n);
+    const p = byId[cur], sc = SCENES[p.scene], n = sc.frames.length, f = frameAt(+sl.value, n);
     img.src = CONFIG.STIM_BASE + sc.frames[f];
-    const a = sc.anchors[W[cur].anchorSet];
+    const a = sc.anchors[p.anchorSet];
     $("rv").textContent = sc.values[f];
     $("ru").textContent = unitName[sc.unit] || sc.unit;
     $("rf").textContent = `${f} / ${n-1}`;
-    const d = f - a.weak; $("rd").textContent = (d > 0 ? "+" : "") + d;
+    $("rd").textContent = `${signed(f - a.weak)} / ${signed(f - a.strong)}`;
   }
-  function pick(w){
-    cur = w;
-    document.querySelectorAll("#words button").forEach(b => b.setAttribute("aria-pressed", b.dataset.w === w));
-    const sc = SCENES[W[w].scene], n = sc.frames.length, a = sc.anchors[W[w].anchorSet];
-    if (!cache[W[w].scene]) cache[W[w].scene] = sc.frames.map(p => { const i = new Image(); i.src = CONFIG.STIM_BASE + p; return i; });
-    $("word").textContent = shown(w);
-    $("meta").textContent = `${W[w].strength} member of ${W[w].pair.replace("_", " / ")} · scene: ${W[w].scene} · ${n} frames`;
+  function pick(id){
+    cur = id;
+    const p = byId[id];
+    document.querySelectorAll("#words button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === id));
+    const sc = SCENES[p.scene], n = sc.frames.length, a = sc.anchors[p.anchorSet];
+    if (!cache[p.scene]) cache[p.scene] = sc.frames.map(f => { const i = new Image(); i.src = CONFIG.STIM_BASE + f; return i; });
+    $("word").textContent = `${p.weak} / ${p.strong}`;
+    $("meta").textContent = `W = ${p.weak}, S = ${p.strong} · scene: ${p.scene} · ${n} frames`;
     $("lo").textContent = sc.label_low; $("hi").textContent = sc.label_high;
     document.querySelectorAll(".tick").forEach(t => t.remove());
     const groups = {};
@@ -119,8 +129,8 @@ h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:
     show();
   }
   sl.addEventListener("input", show);
-  const start = words.includes(location.hash.slice(1)) ? location.hash.slice(1) : "loud";
-  pick(start);
+  const h = location.hash.slice(1);
+  pick(byId[h] ? h : (W[h] ? W[h].pair : pairs[0].id));
 }
 </script>
 </body>
